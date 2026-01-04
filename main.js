@@ -7,6 +7,7 @@ animate();
 
 function init() {
   scene = new THREE.Scene();
+  renderer.setClearColor(0x202020, 1);
   scene.fog = new THREE.Fog(0x000000, 1, 10);
 
   camera = new THREE.PerspectiveCamera(75, innerWidth/innerHeight, 0.1, 100);
@@ -21,8 +22,8 @@ function init() {
     new THREE.MeshStandardMaterial({ color:0x444444 })
   );
   scene.add(corridor);
-
-  flashlight = new THREE.SpotLight(0xffffff, 4, 20, Math.PI / 4, 0.3);
+  
+flashlight = new THREE.SpotLight(0xffffff, 4, 20, Math.PI / 4, 0.3);
 flashlight.position.set(0, 0, 0);
 flashlight.target.position.set(0, 0, -1);
 
@@ -33,8 +34,9 @@ scene.add(camera);
 
 
   
-  const ambient = new THREE.AmbientLight(0x111111);
-  scene.add(ambient);
+  const hemi = new THREE.HemisphereLight(0xffffff, 0x080820, 1);
+scene.add(hemi);
+  
 
   document.addEventListener("keydown", e => keys[e.key]=true);
   document.addEventListener("keyup", e => keys[e.key]=false);
@@ -65,4 +67,10 @@ function animate(){
   if(keys["d"]) camera.translateX(0.05);
 
   renderer.render(scene, camera);
+  const testBox = new THREE.Mesh(
+  new THREE.BoxGeometry(1, 1, 1),
+  new THREE.MeshBasicMaterial({ color: 0xff0000 })
+);
+testBox.position.set(0, 1.6, -3);
+scene.add(testBox);
 }
