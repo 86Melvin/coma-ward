@@ -18,17 +18,21 @@ function init() {
 
   const corridor = new THREE.Mesh(
     new THREE.BoxGeometry(20,3,3),
-    new THREE.MeshStandardMaterial({ color:0x222222 })
+    new THREE.MeshStandardMaterial({ color:0x444444 })
   );
   scene.add(corridor);
 
-  flashlight = new THREE.SpotLight(0xffffff, 2, 10, Math.PI/6);
-  flashlight.position.set(0,1.6,0);
-  flashlight.target.position.set(0,1.6,-1);
-  camera.add(flashlight);
-  camera.add(flashlight.target);
-  scene.add(camera);
+  flashlight = new THREE.SpotLight(0xffffff, 4, 20, Math.PI / 4, 0.3);
+flashlight.position.set(0, 0, 0);
+flashlight.target.position.set(0, 0, -1);
 
+camera.add(flashlight);
+camera.add(flashlight.target);
+scene.add(camera);
+
+
+
+  
   const ambient = new THREE.AmbientLight(0x111111);
   scene.add(ambient);
 
